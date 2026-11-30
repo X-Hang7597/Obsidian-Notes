@@ -68,7 +68,7 @@ E:\Obsidian Notes\
 | **[3.1 线性回归](动手学深度学习/线性神经网络/3.1%20线性回归.md)** | 仿射变换、均方误差、高斯噪声假设与极大似然等价性 | 矩阵设计矩阵与正规方程闭式解 $\mathbf{w}^* = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$ |
 | **[3.2 线性回归从零实现](动手学深度学习/线性神经网络/3.2%20线性回归的从零开始实现.md)** | 小批量随机梯度下降（SGD）数学推导 | 数据生成器 `synthetic_data`、底层优化算子 `sgd` |
 | **[3.3 线性回归简洁实现](动手学深度学习/线性神经网络/3.3%20线性回归的简洁实现.md)** | 计算图机制与框架模块化接口 | `nn.Linear`、`nn.MSELoss`、`torch.optim.SGD` |
-| **[3.4 Softmax回归](动手学深度学习/线性神经网络/3.4%20softmax回归.md)** | 交叉熵损失、信息论熵与纳特（nat）、多项分布对偶性 | Hessian 矩阵推导 $\mathbf{H} = \operatorname{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top$ |
+| **[3.4 Softmax回归](动手学深度学习/线性神经网络/3.4%20softmax回归.md)** | 交叉熵损失、信息论熵与纳特（nat）、多项分布对偶性 | Hessian 矩阵推导 $\mathbf{H} = \mathrm{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top$ |
 | **[3.5 图像分类数据集](动手学深度学习/线性神经网络/3.5%20图像分类数据集.md)** | Fashion-MNIST 视觉基准与图像张量表示 | 多进程 `DataLoader` 异步预取、锁页内存 `pin_memory` |
 | **[3.6 Softmax从零实现](动手学深度学习/线性神经网络/3.6%20softmax回归的从零开始实现.md)** | 最大后验决策规则（MAP）与硬预测 | 手写 `softmax`、度量累加器 `Accumulator`、5 道稳定性习题 |
 | **[3.7 Softmax简洁实现](动手学深度学习/线性神经网络/3.7%20softmax回归的简洁实现.md)** | 线性缩放法则（Linear Scaling Rule）、泛化差距 | `nn.Flatten`、工业级 `nn.CrossEntropyLoss`（内置 LogSumExp） |

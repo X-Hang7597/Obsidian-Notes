@@ -7,7 +7,7 @@ volume: "9"
 article_number: "195"
 doi: "10.1038/s41746-026-02302-3"
 prospero_id: "CRD420251068272"
-tags: [论文精读, 循证医学, 临床医疗, 大语言模型, 人机协同, Meta分析, npj-Digital-Medicine]
+tags: [论文精读, 深度学习, 大语言模型, 人机协同, 临床医疗, Meta分析]
 date: 2026-10-25
 ---
 

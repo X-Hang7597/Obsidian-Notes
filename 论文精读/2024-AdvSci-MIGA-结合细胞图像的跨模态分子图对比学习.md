@@ -8,7 +8,7 @@ volume: "11"
 article_number: "2404845"
 doi: "10.1002/advs.202404845"
 code_repo: "https://github.com/prokia/MIGA"
-tags: [论文精读, AI4Science, AIDD, 药物分子表征, 跨模态对比学习, 细胞表型, Cell-Painting, 药敏预测, GNN, PyTorch实战]
+tags: [论文精读, 深度学习, 计算机视觉, 迁移学习, PyTorch, AI4Science, 药物分子表征, 对比学习, GNN]
 date: 2026-11-03
 ---
 
