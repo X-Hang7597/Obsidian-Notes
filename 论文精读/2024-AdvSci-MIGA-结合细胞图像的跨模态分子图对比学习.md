@@ -52,23 +52,23 @@ date: 2026-11-03
 flowchart TD
     subgraph Data["输入数据对 (CIL-750K 数据集)"]
         G["分子拓扑图 G = (V, E)"]
-        I["5通道细胞显微荧光图 I<br>(128×128, DNA/ER/RNA/AGP/Mito)"]
+        I["5通道细胞显微荧光图 I · 128×128, DNA/ER/RNA/AGP/Mito"]
     end
 
     subgraph Encoders["双塔特征编码器"]
-        G --> GIN["5层图同构网络 (GIN)<br>(公式 1-2, 隐藏维度 300)"]
-        I --> CNN["ResNet-34 卷积网络<br>(63.5M 参数 + 线性投影)"]
+        G --> GIN["5层图同构网络 (GIN) · 公式 1-2，隐藏维度 300"]
+        I --> CNN["ResNet-34 卷积网络 · 63.5M 参数 + 线性投影"]
         GIN --> ZG["分子结构嵌入向量 z_G [B, 300]"]
         CNN --> ZI["细胞表型嵌入向量 z_I [B, 300]"]
     end
 
     subgraph Losses["MIGA 三重互补预训练目标"]
-        ZG & ZI --> L1["<b>1. GIC 全局对比损失</b><br>(公式 3: 对称 InfoNCE 互信息最大化)"]
-        ZG & ZI --> L2["<b>2. MGM 跨模态掩码图建模</b><br>(公式 4-5: 残缺图 + 细胞图 预测被涂黑基团)"]
-        ZG & ZI --> L3["<b>3. GGIM 生成式难负例匹配</b><br>(公式 6-8: GIM 判别分类 + 双向 VAE 变分去噪)"]
+        ZG & ZI --> L1["1. GIC 全局对比损失 · 公式 3：对称 InfoNCE 互信息最大化"]
+        ZG & ZI --> L2["2. MGM 跨模态掩码图建模 · 公式 4-5：残缺图 + 细胞图预测被涂黑基团"]
+        ZG & ZI --> L3["3. GGIM 生成式难负例匹配 · 公式 6-8：GIM 判别分类 + 双向 VAE 变分去噪"]
     end
 
-    L1 & L2 & L3 --> TotalLoss["总损失 L_Total = L_GIC + L_MGM + L_GIM + L_GM<br>(公式 9)"]
+    L1 & L2 & L3 --> TotalLoss["总损失 L_Total = L_GIC + L_MGM + L_GIM + L_GM · 公式 9"]
 ```
 
 ---
@@ -267,15 +267,15 @@ pip install pyg_lib torch_scatter torch_sparse torch_cluster torch_spline_conv -
 ### 1. 经典药敏架构改造设计图
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph DrugBranch["药物分子分支 (直接借用 MIGA 预训练底座)"]
-        SMILES["药物分子式 SMILES"] --> GIN["MIGA 预训练好的 GIN<br>(直接加载 miga_pretrained.pth)"]
+        SMILES["药物分子式 SMILES"] --> GIN["MIGA 预训练好的 GIN · 直接加载 miga_pretrained.pth"]
         GIN --> Freeze["可选: 冻结浅层 / 仅微调顶层"]
         Freeze --> ZG["300维富含细胞表型直觉的分子向量"]
     end
 
     subgraph CellBranch["肿瘤细胞系分支 (如 GDSC / CCLE 数据集)"]
-        Omics["细胞系多组学数据<br>(RNA-seq 基因表达谱 / 突变数据)"] --> MLP_Cell["1D-CNN 或 3层 MLP 编码器"]
+        Omics["细胞系多组学数据 · RNA-seq 基因表达谱 / 突变数据"] --> MLP_Cell["1D-CNN 或 3层 MLP 编码器"]
         MLP_Cell --> ZC["细胞系分子特征向量"]
     end
 

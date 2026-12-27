@@ -1,14 +1,31 @@
 # Obsidian 临时文件与工作区布局（避免多设备间布局冲突）
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.obsidian/cache
 .obsidian/cache/
 
 # Obsidian 废纸篓
 .trash/
 
-# 系统临时文件
-Thumbs.db
-Desktop.ini
+# 操作系统临时与元数据文件
 .DS_Store
+Thumbs.db
+desktop.ini
+Desktop.ini
 
+# Python 与开发临时文件
+__pycache__/
+*.py[cod]
+
+# 编辑器、同步与本地临时/冲突文件
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*~
+~$*
+
+# 本地批处理脚本
 *.bat
